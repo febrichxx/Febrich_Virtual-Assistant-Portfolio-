@@ -1,0 +1,1130 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Febrich Faith — Virtual Assistant Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dusty-pink': '#C98A92',
+        'dusty-pink-soft': '#FFECED',
+        'cream': '#FAF6F1',
+        'charcoal': '#2B2A29',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#254F36',
+        'on-success': '#FFFFFF',
+        'light-primary': '#854F57',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#350E16',
+        'light-surface': '#FAF6F1',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F0EB',
+        'light-on-surface': '#2B2A29',
+        'light-on-surface-variant': '#605E5B',
+        'light-outline': '#E6E2DD',
+        'light-outline-variant': '#D6C2C3',
+        'dark-primary': '#DB9AA2',
+        'dark-on-primary': '#350E16',
+        'dark-primary-container': '#4F222A',
+        'dark-on-primary-container': '#FFD9DD',
+        'dark-surface': '#1C1B1A',
+        'dark-surface-container': '#2B2A29',
+        'dark-surface-container-high': '#3A3836',
+        'dark-on-surface': '#FAF6F1',
+        'dark-on-surface-variant': '#C9C6C1',
+        'dark-outline': '#484645',
+        'dark-outline-variant': '#514345',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '350ms',
+        'theme-transition': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'theme-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'theme-transition': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Montserrat:wght@500;600;700&amp;family=Open+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Subtle editorial entrance & reduced-motion support */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .hero-float {
+      animation: gentle-float 5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .hero-float {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-theme-transition ease-theme-transition overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-50 border-b border-light-outline bg-light-surface dark:border-dark-outline dark:bg-dark-surface transition-colors duration-theme-transition ease-theme-transition">
+      <div class="max-w-6xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="#home" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+          <span data-design-text-token="headline-md">Febrich Faith</span>
+        </a>
+
+        <!-- Desktop Navigation + Theme Toggle -->
+        <div class="flex items-center gap-gutter-lg">
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#home" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">Home</a>
+            <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">About</a>
+            <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">Services</a>
+            <a href="#process" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">My Process</a>
+            <a href="#tools" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">Tools</a>
+            <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary transition-colors duration-state-change">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Single Round Theme Toggle Button (Light / Dark / System) -->
+            <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Theme mode: Light. Click to switch to Dark mode." title="Theme: Light" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-container dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:border-dusty-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+              <!-- Sun Icon (Light) -->
+              <svg id="theme-icon-light" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <!-- Moon Icon (Dark) -->
+              <svg id="theme-icon-dark" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <!-- Monitor Icon (System) -->
+              <svg id="theme-icon-system" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <line x1="8" x2="16" y1="21" y2="21"></line>
+                <line x1="12" x2="12" y1="17" y2="21"></line>
+              </svg>
+            </button>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-container dark:text-dark-on-surface transition-colors duration-state-change hover:border-dusty-pink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+              <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="7" y2="7"></line>
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="17" y2="17"></line>
+              </svg>
+              <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#home" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Home</a>
+          <a href="#about" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">About</a>
+          <a href="#services" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Services</a>
+          <a href="#process" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">My Process</a>
+          <a href="#tools" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Tools</a>
+          <a href="#contact" class="mobile-nav-link py-2 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="max-w-6xl mx-auto px-page-margin py-10 md:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Left Column (Text & CTAs; appears below portrait on mobile) -->
+          <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-start gap-gutter-lg">
+            <!-- Availability Indicator -->
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-primary-container dark:border-dark-outline-variant dark:bg-dark-primary-container">
+              <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-sm">
+                Open to Virtual Assistant Opportunities
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary tracking-widest" data-design-text-token="label-sm">
+                HELLO, I&#39;M FEBRICH!
+              </span>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+                Your Tasks, My Priority.
+              </h1>
+            </div>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              I help busy professionals and growing businesses stay organized, manage daily tasks, and maintain smooth operations through reliable virtual assistance.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-2">
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Let&#39;s Work Together</span>
+              </a>
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full border border-light-primary text-light-primary dark:border-dark-primary dark:text-dark-primary bg-transparent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Explore My Services</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (Landscape Editorial Portrait Placeholder; centered above intro on mobile) -->
+          <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center">
+            <div class="relative w-full max-w-md">
+              <!-- Subtle Dusty Pink Decorative Backdrop Shapes -->
+              <div class="absolute -top-4 -right-4 w-full h-full rounded-xl bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant" aria-hidden="true"></div>
+              <div class="absolute -bottom-3 -left-3 w-24 h-24 rounded-full bg-dusty-pink/25 dark:bg-dusty-pink/20" aria-hidden="true"></div>
+
+              <!-- Portrait Placeholder Frame (Landscape 4:3, explicitly labeled placeholder) -->
+              <div class="relative rounded-xl border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col items-center justify-center text-center aspect-[4/3]">
+                <div class="w-24 h-24 rounded-full border-2 border-dashed border-dusty-pink bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center mb-gutter-sm">
+                  <span class="font-display text-headline-lg text-light-primary dark:text-dark-primary" aria-hidden="true">FF</span>
+                </div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-1" data-design-text-token="title-md">
+                  Febrich Faith
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Profile Portrait Placeholder
+                </p>
+              </div>
+
+              <!-- Floating Card -->
+              <div class="hero-float relative sm:absolute sm:-bottom-5 sm:-left-6 mt-4 sm:mt-0 rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-lg py-gutter-md shadow-sm flex items-center gap-gutter-sm">
+                <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                  Organized. Reliable. Detail-Oriented.
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. ABOUT SECTION -->
+      <section id="about" class="reveal-section border-t border-light-outline dark:border-dark-outline bg-light-surface-container-high/50 dark:bg-dark-surface-container/40">
+        <div class="max-w-6xl mx-auto px-page-margin py-16 md:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <div class="lg:col-span-4 flex flex-col items-start gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">About Me</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Getting to Know Me
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                I&#39;m Febrich Faith, an aspiring Virtual Assistant with an interest in administrative support, organization, digital tools, and creative tasks. I value accuracy, clear communication, and continuous learning. My goal is to help clients manage their responsibilities more efficiently while providing dependable support.
+              </p>
+              <div class="pt-2">
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full border border-light-primary text-light-primary dark:border-dark-primary dark:text-dark-primary bg-transparent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Let&#39;s Connect</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Three Value Cards -->
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+                  </svg>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Organization</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Keeping information, files, and tasks structured and accessible.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                    <path d="m8 11 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Attention to Detail</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Working carefully to maintain accuracy and consistency.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Continuous Learning</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Developing skills and improving through experience and new tools.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SERVICES SECTION -->
+      <section id="services" class="reveal-section max-w-6xl mx-auto px-page-margin py-12 md:py-16">
+        <div class="flex flex-col items-start gap-gutter-sm mb-8">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Services</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            How I Can Support Your Business
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Service 01 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <path d="M12 11h4"></path><path d="M12 16h4"></path>
+                    <path d="M8 11h.01"></path><path d="M8 16h.01"></path>
+                  </svg>
+                </div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">01</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">01. Administrative Support</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Dependable day-to-day coordination and structured document support to keep your operations running smoothly.
+              </p>
+              <ul class="service-details hidden mt-2 pt-3 border-t border-light-outline dark:border-dark-outline flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>• General administrative assistance</li>
+                <li>• Task coordination</li>
+                <li>• Document preparation</li>
+                <li>• Information organization</li>
+              </ul>
+            </div>
+            <footer>
+              <button type="button" aria-expanded="false" class="service-toggle-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+                <span data-design-text-token="label-lg">Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Service 02 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">02</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">02. Email Management</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Thoughtful inbox organization and clear, professional communication so important messages never slip through.
+              </p>
+              <ul class="service-details hidden mt-2 pt-3 border-t border-light-outline dark:border-dark-outline flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>• Inbox organization</li>
+                <li>• Email sorting and categorization</li>
+                <li>• Professional email drafting</li>
+                <li>• Message organization</li>
+              </ul>
+            </div>
+            <footer>
+              <button type="button" aria-expanded="false" class="service-toggle-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+                <span data-design-text-token="label-lg">Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Service 03 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"></path>
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M3 9h18"></path><path d="M3 15h18"></path>
+                  </svg>
+                </div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">03</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">03. Data Entry</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Careful, accurate encoding and clean spreadsheet structuring to keep your records reliable and easy to find.
+              </p>
+              <ul class="service-details hidden mt-2 pt-3 border-t border-light-outline dark:border-dark-outline flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>• Accurate data encoding</li>
+                <li>• Spreadsheet organization</li>
+                <li>• Information management</li>
+                <li>• Basic documentation</li>
+              </ul>
+            </div>
+            <footer>
+              <button type="button" aria-expanded="false" class="service-toggle-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+                <span data-design-text-token="label-lg">Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Service 04 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                  </svg>
+                </div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">04</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">04. Canva Design Support</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Clean, on-brand visual assets created in Canva for social media, presentations, and everyday promotional needs.
+              </p>
+              <ul class="service-details hidden mt-2 pt-3 border-t border-light-outline dark:border-dark-outline flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>• Social media graphics</li>
+                <li>• Basic promotional materials</li>
+                <li>• Presentation design</li>
+                <li>• Simple visual content creation</li>
+              </ul>
+            </div>
+            <footer>
+              <button type="button" aria-expanded="false" class="service-toggle-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+                <span data-design-text-token="label-lg">Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. WORK PROCESS TIMELINE -->
+      <section id="process" class="reveal-section border-t border-light-outline dark:border-dark-outline bg-light-surface-container-high/50 dark:bg-dark-surface-container/40">
+        <div class="max-w-6xl mx-auto px-page-margin py-16 md:py-section">
+          <div class="flex flex-col items-start gap-gutter-sm mb-12">
+            <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Workflow</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              My Working Process
+            </h2>
+          </div>
+
+          <!-- Interactive Timeline (Horizontal on Desktop, Vertical on Mobile) -->
+          <div class="relative">
+            <!-- Desktop Horizontal Connecting Track -->
+            <div class="hidden lg:block absolute top-6 left-12 right-12 h-0.5 bg-light-outline dark:bg-dark-outline" aria-hidden="true">
+              <div id="timeline-progress-desktop" class="h-full bg-dusty-pink transition-all duration-surface-enter ease-surface-enter w-1/4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg relative">
+              <!-- Stage 01 -->
+              <button type="button" data-stage="1" class="process-stage text-left group flex lg:flex-col items-start gap-gutter-md p-gutter-md rounded-md border border-dusty-pink bg-light-surface-container dark:bg-dark-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                <div class="stage-dot w-12 h-12 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 font-label text-label-lg transition-colors duration-state-change">
+                  01
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">01. Discover</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Understand the client&#39;s needs, expectations, and priorities.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Stage 02 -->
+              <button type="button" data-stage="2" class="process-stage text-left group flex lg:flex-col items-start gap-gutter-md p-gutter-md rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container hover:border-dusty-pink transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                <div class="stage-dot w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 font-label text-label-lg transition-colors duration-state-change">
+                  02
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">02. Plan</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Organize the tasks and establish a clear workflow.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Stage 03 -->
+              <button type="button" data-stage="3" class="process-stage text-left group flex lg:flex-col items-start gap-gutter-md p-gutter-md rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container hover:border-dusty-pink transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                <div class="stage-dot w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 font-label text-label-lg transition-colors duration-state-change">
+                  03
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">03. Execute</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Complete assigned tasks carefully and communicate progress.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Stage 04 -->
+              <button type="button" data-stage="4" class="process-stage text-left group flex lg:flex-col items-start gap-gutter-md p-gutter-md rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container hover:border-dusty-pink transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                <div class="stage-dot w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 font-label text-label-lg transition-colors duration-state-change">
+                  04
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">04. Review</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Check completed work and ensure that deliverables meet the agreed requirements.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TOOLCHAIN SECTION -->
+      <section id="tools" class="reveal-section max-w-6xl mx-auto px-page-margin py-16 md:py-section">
+        <div class="flex flex-col items-start gap-gutter-sm mb-12">
+          <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Toolchain</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            Tools I Use
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <!-- Design -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="title-md">Design</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-lg py-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Canva</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Communication & File Management -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="title-md">Communication</h3>
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-lg py-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Gmail</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="title-md">File Management</h3>
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-lg py-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 19h20L12 2z"></path><path d="M7 14h10"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Google Drive</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Productivity (Full width across 2 cols on desktop) -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="title-md">Productivity</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-md py-gutter-md flex items-center gap-gutter-sm transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-9 h-9 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" x2="16" y1="13" y2="13"></line><line x1="8" x2="16" y1="17" y2="17"></line></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Microsoft Word</span>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-md py-gutter-md flex items-center gap-gutter-sm transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-9 h-9 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Microsoft Excel</span>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-md py-gutter-md flex items-center gap-gutter-sm transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-9 h-9 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="m7 21 5-5 5 5"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Microsoft PowerPoint</span>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-md py-gutter-md flex items-center gap-gutter-sm transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-9 h-9 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" x2="13" y1="13" y2="13"></line><line x1="8" x2="16" y1="17" y2="17"></line></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Google Docs</span>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container px-gutter-md py-gutter-md flex items-center gap-gutter-sm transition-colors duration-state-change hover:border-dusty-pink">
+                <div class="w-9 h-9 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path></svg>
+                </div>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Google Sheets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INTERACTIVE CLIENT-FIT QUIZ -->
+      <section id="quiz" class="reveal-section border-t border-light-outline dark:border-dark-outline bg-light-surface-container-high/50 dark:bg-dark-surface-container/40">
+        <div class="max-w-5xl mx-auto px-page-margin py-12 md:py-16">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm mb-8">
+            <div class="flex flex-col items-start gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Client-Fit Guide</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Let&#39;s See How I Can Help You
+              </h2>
+            </div>
+          </div>
+
+          <div class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg sm:p-gutter-xl">
+            <!-- Progress Header -->
+            <div id="quiz-progress-wrap" class="mb-gutter-lg">
+              <div class="flex items-center justify-between mb-2">
+                <span id="quiz-step-label" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Question 1 of 3</span>
+                <span id="quiz-percent-label" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">33%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-light-primary dark:bg-dark-primary rounded-full transition-all duration-surface-enter ease-surface-enter w-1/3"></div>
+              </div>
+            </div>
+
+            <!-- Question Container (Landscape 2-col on desktop) -->
+            <div id="quiz-question-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-5">
+                <h3 id="quiz-question-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">
+                  What do you need help with most?
+                </h3>
+              </div>
+
+              <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-labelledby="quiz-question-title">
+                  <!-- Populated by inline JS -->
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-light-outline dark:border-dark-outline">
+                <button id="quiz-prev-btn" type="button" disabled class="px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface dark:border-dark-outline dark:text-dark-on-surface font-label text-label-lg disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant dark:disabled:bg-dark-surface-container-high dark:disabled:text-dark-on-surface-variant disabled:cursor-not-allowed hover:border-dusty-pink transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                  Previous
+                </button>
+                <button id="quiz-next-btn" type="button" disabled class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant dark:disabled:bg-dark-surface-container-high dark:disabled:text-dark-on-surface-variant disabled:cursor-not-allowed hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                  Next
+                </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Result Container -->
+            <div id="quiz-result-panel" class="hidden flex flex-col items-start gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                Recommended Support
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 id="quiz-result-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h3>
+                <p id="quiz-result-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+              </div>
+              <div id="quiz-result-badges" class="flex flex-wrap gap-gutter-sm"></div>
+              <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md pt-4 border-t border-light-outline dark:border-dark-outline">
+                <button id="quiz-restart-btn" type="button" class="px-gutter-lg py-2.5 rounded-full border border-light-outline text-light-on-surface dark:border-dark-outline dark:text-dark-on-surface font-label text-label-lg hover:border-dusty-pink transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                  Restart Quiz
+                </button>
+                <a href="#contact" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink">
+                  Let&#39;s Work Together
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACT PANEL -->
+      <section id="contact" class="reveal-section max-w-6xl mx-auto px-page-margin py-16 md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Details -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Contact</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Ready to Get Things Organized?
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Have tasks that need attention? Let&#39;s connect and discuss how I can support your business.
+              </p>
+            </div>
+
+            <div class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Name</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Febrich Faith</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Professional Role</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Virtual Assistant</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Email</span>
+                <a href="mailto:marinfebrich.va@gmail.com" class="inline-flex items-center gap-gutter-xs font-title text-title-md text-light-primary dark:text-dark-primary hover:underline break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink rounded-sm">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                  <span data-design-text-token="title-md">marinfebrich.va@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Demo Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-demo-form" novalidate class="rounded-md border border-light-outline bg-light-surface-container dark:border-dark-outline dark:bg-dark-surface-container p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Name</span>
+                  <input id="contact-name" name="name" type="text" required placeholder="Your name" class="w-full rounded-DEFAULT border border-light-outline bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant px-gutter-md py-3 font-body text-body-md focus:border-dusty-pink focus:ring-2 focus:ring-dusty-pink/30 focus:outline-none">
+                  <span id="error-name" class="hidden font-body text-body-sm text-error" role="alert">Please enter your name.</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Email Address</span>
+                  <input id="contact-email" name="email" type="email" required inputmode="email" placeholder="you@example.com" class="w-full rounded-DEFAULT border border-light-outline bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant px-gutter-md py-3 font-body text-body-md focus:border-dusty-pink focus:ring-2 focus:ring-dusty-pink/30 focus:outline-none">
+                  <span id="error-email" class="hidden font-body text-body-sm text-error" role="alert">Please enter a valid email address.</span>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Subject</span>
+                <input id="contact-subject" name="subject" type="text" required placeholder="How can I help you?" class="w-full rounded-DEFAULT border border-light-outline bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant px-gutter-md py-3 font-body text-body-md focus:border-dusty-pink focus:ring-2 focus:ring-dusty-pink/30 focus:outline-none">
+                <span id="error-subject" class="hidden font-body text-body-sm text-error" role="alert">Please enter a subject.</span>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Message</span>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Share a brief overview of the tasks you need support with..." class="w-full rounded-DEFAULT border border-light-outline bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant px-gutter-md py-3 font-body text-body-md focus:border-dusty-pink focus:ring-2 focus:ring-dusty-pink/30 focus:outline-none"></textarea>
+                <span id="error-message" class="hidden font-body text-body-sm text-error" role="alert">Please enter a message.</span>
+              </label>
+
+              <!-- Demo Confirmation Banner -->
+              <div id="contact-confirmation" class="hidden rounded-DEFAULT bg-success text-on-success px-gutter-md py-3 font-body text-body-sm" role="status" aria-live="polite">
+                Thank you for reaching out! This is a portfolio demo, so your message has not been sent or stored.
+              </div>
+
+              <div class="flex flex-col items-start gap-gutter-sm pt-2">
+                <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink focus-visible:ring-offset-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                  <span data-design-text-token="label-lg">Send Message</span>
+                </button>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  Note: This form is for demonstration purposes only. No data is sent or stored.
+                </p>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container transition-colors duration-theme-transition">
+      <div class="max-w-6xl mx-auto px-page-margin py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Febrich Faith</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Your Tasks, My Priority.</span>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#home" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary">Home</a>
+            <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary">About</a>
+            <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary">Services</a>
+            <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-primary">Contact</a>
+          </nav>
+
+          <a href="mailto:marinfebrich.va@gmail.com" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            marinfebrich.va@gmail.com
+          </a>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline dark:border-dark-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm">© 2026 Febrich Faith. All Rights Reserved.</span>
+          <span data-design-text-token="body-sm">Thank you for visiting my portfolio.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- INLINE INTERACTIVITY SCRIPT (Zero external dependencies, no personal data stored) -->
+  <script>
+    (function () {
+      // 1. Theme Toggle: Light -> Dark -> System
+      const modes = ['light', 'dark', 'system'];
+      let currentMode = 'light';
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      const iconLight = document.getElementById('theme-icon-light');
+      const iconDark = document.getElementById('theme-icon-dark');
+      const iconSystem = document.getElementById('theme-icon-system');
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function applyTheme(mode) {
+        const useDark = mode === 'dark' || (mode === 'system' && mediaQuery.matches);
+        htmlEl.classList.toggle('dark', useDark);
+        iconLight.classList.toggle('hidden', mode !== 'light');
+        iconDark.classList.toggle('hidden', mode !== 'dark');
+        iconSystem.classList.toggle('hidden', mode !== 'system');
+        const nextMode = modes[(modes.indexOf(mode) + 1) % modes.length];
+        const label = 'Theme mode: ' + mode.charAt(0).toUpperCase() + mode.slice(1) + '. Click to switch to ' + nextMode + ' mode.';
+        toggleBtn.setAttribute('aria-label', label);
+        toggleBtn.setAttribute('title', 'Theme: ' + mode.charAt(0).toUpperCase() + mode.slice(1));
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        currentMode = modes[(modes.indexOf(currentMode) + 1) % modes.length];
+        applyTheme(currentMode);
+      });
+
+      mediaQuery.addEventListener('change', function () {
+        if (currentMode === 'system') applyTheme('system');
+      });
+
+      applyTheme(currentMode);
+
+      // 2. Mobile Navigation Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const menuOpenIcon = document.getElementById('menu-icon-open');
+      const menuCloseIcon = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+        menuOpenIcon.classList.toggle('hidden', open);
+        menuCloseIcon.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        mobileBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      }
+
+      mobileBtn.addEventListener('click', function () {
+        const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () { setMobileMenu(false); });
+      });
+
+      // 3. Service Cards Expand / Collapse
+      document.querySelectorAll('.service-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('article');
+          const details = card.querySelector('.service-details');
+          const chevron = btn.querySelector('svg');
+          const labelSpan = btn.querySelector('span');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          details.classList.toggle('hidden', expanded);
+          chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          labelSpan.textContent = expanded ? 'Learn More' : 'Show Less';
+        });
+      });
+
+      // 4. Interactive Work Process Timeline
+      const stageButtons = document.querySelectorAll('.process-stage');
+      const progressLine = document.getElementById('timeline-progress-desktop');
+      const stageWidths = { '1': '25%', '2': '50%', '3': '75%', '4': '100%' };
+
+      stageButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const stage = btn.getAttribute('data-stage');
+          if (progressLine) progressLine.style.width = stageWidths[stage] || '25%';
+          stageButtons.forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle('border-dusty-pink', isActive);
+            b.classList.toggle('border-light-outline', !isActive);
+            b.classList.toggle('dark:border-dark-outline', !isActive);
+            const dot = b.querySelector('.stage-dot');
+            dot.classList.toggle('bg-light-primary', isActive);
+            dot.classList.toggle('text-light-on-primary', isActive);
+            dot.classList.toggle('dark:bg-dark-primary', isActive);
+            dot.classList.toggle('dark:text-dark-on-primary', isActive);
+            dot.classList.toggle('bg-light-primary-container', !isActive);
+            dot.classList.toggle('text-light-on-primary-container', !isActive);
+            dot.classList.toggle('dark:bg-dark-primary-container', !isActive);
+            dot.classList.toggle('dark:text-dark-on-primary-container', !isActive);
+          });
+        });
+      });
+
+      // 5. Interactive Client-Fit Quiz
+      const quizQuestions = [
+        {
+          title: 'What do you need help with most?',
+          options: [
+            { label: 'Administrative tasks', service: 'Administrative Support' },
+            { label: 'Email organization', service: 'Email Management' },
+            { label: 'Data entry', service: 'Data Entry' },
+            { label: 'Canva designs', service: 'Canva Design Support' }
+          ]
+        },
+        {
+          title: 'What is your biggest challenge?',
+          options: [
+            { label: 'Too many daily tasks', service: 'Administrative Support' },
+            { label: 'Disorganized emails', service: 'Email Management' },
+            { label: 'Managing information', service: 'Data Entry' },
+            { label: 'Creating visual content', service: 'Canva Design Support' }
+          ]
+        },
+        {
+          title: 'What kind of support are you looking for?',
+          options: [
+            { label: 'Occasional assistance', service: null },
+            { label: 'Regular task support', service: null },
+            { label: 'Project-based assistance', service: null }
+          ]
+        }
+      ];
+
+      let quizStep = 0;
+      const quizAnswers = [null, null, null];
+      const stepLabel = document.getElementById('quiz-step-label');
+      const percentLabel = document.getElementById('quiz-percent-label');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const questionTitle = document.getElementById('quiz-question-title');
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const questionPanel = document.getElementById('quiz-question-panel');
+      const resultPanel = document.getElementById('quiz-result-panel');
+      const progressWrap = document.getElementById('quiz-progress-wrap');
+      const resultTitle = document.getElementById('quiz-result-title');
+      const resultDesc = document.getElementById('quiz-result-desc');
+      const resultBadges = document.getElementById('quiz-result-badges');
+      const restartBtn = document.getElementById('quiz-restart-btn');
+
+      function renderQuiz() {
+        const q = quizQuestions[quizStep];
+        const pct = Math.round(((quizStep + 1) / quizQuestions.length) * 100);
+        stepLabel.textContent = 'Question ' + (quizStep + 1) + ' of ' + quizQuestions.length;
+        percentLabel.textContent = pct + '%';
+        progressBar.style.width = pct + '%';
+        questionTitle.textContent = q.title;
+        optionsGrid.innerHTML = '';
+
+        q.options.forEach(function (opt, idx) {
+          const isSelected = quizAnswers[quizStep] === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.className = 'text-left rounded-md border px-gutter-lg py-gutter-md font-title text-title-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-pink ' +
+            (isSelected
+              ? 'border-light-primary bg-light-primary-container text-light-on-primary-container dark:border-dark-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container'
+              : 'border-light-outline bg-light-surface text-light-on-surface dark:border-dark-outline dark:bg-dark-surface dark:text-dark-on-surface hover:border-dusty-pink');
+          btn.textContent = opt.label;
+          btn.addEventListener('click', function () {
+            quizAnswers[quizStep] = idx;
+            renderQuiz();
+          });
+          optionsGrid.appendChild(btn);
+        });
+
+        prevBtn.disabled = quizStep === 0;
+        nextBtn.disabled = quizAnswers[quizStep] === null;
+        nextBtn.textContent = quizStep === quizQuestions.length - 1 ? 'See Recommendation' : 'Next';
+      }
+
+      function showQuizResult() {
+        const s1 = quizQuestions[0].options[quizAnswers[0]].service;
+        const s2 = quizQuestions[1].options[quizAnswers[1]].service;
+        const cadence = quizQuestions[2].options[quizAnswers[2]].label.toLowerCase();
+        const services = s1 === s2 ? [s1] : [s1, s2];
+
+        resultTitle.textContent = services.join(' & ');
+        resultDesc.textContent = 'Based on your answers, ' + services.join(' and ') + ' with ' + cadence + ' would be the best fit to keep your workflow organized and running smoothly.';
+        resultBadges.innerHTML = '';
+        services.forEach(function (srv) {
+          const badge = document.createElement('span');
+          badge.className = 'px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface dark:text-dark-on-surface font-label text-label-lg';
+          badge.textContent = srv;
+          resultBadges.appendChild(badge);
+        });
+
+        progressWrap.classList.add('hidden');
+        questionPanel.classList.add('hidden');
+        resultPanel.classList.remove('hidden');
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (quizStep > 0) { quizStep--; renderQuiz(); }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (quizAnswers[quizStep] === null) return;
+        if (quizStep < quizQuestions.length - 1) {
+          quizStep++;
+          renderQuiz();
+        } else {
+          showQuizResult();
+        }
+      });
+
+      restartBtn.addEventListener('click', function () {
+        quizStep = 0;
+        quizAnswers[0] = null;
+        quizAnswers[1] = null;
+        quizAnswers[2] = null;
+        progressWrap.classList.remove('hidden');
+        questionPanel.classList.remove('hidden');
+        resultPanel.classList.add('hidden');
+        renderQuiz();
+      });
+
+      renderQuiz();
+
+      // 6. Contact Form Local Validation & Demo Confirmation
+      const form = document.getElementById('contact-demo-form');
+      const confirmation = document.getElementById('contact-confirmation');
+      const fields = [
+        { input: document.getElementById('contact-name'), err: document.getElementById('error-name'), check: function (v) { return v.trim().length > 0; } },
+        { input: document.getElementById('contact-email'), err: document.getElementById('error-email'), check: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+        { input: document.getElementById('contact-subject'), err: document.getElementById('error-subject'), check: function (v) { return v.trim().length > 0; } },
+        { input: document.getElementById('contact-message'), err: document.getElementById('error-message'), check: function (v) { return v.trim().length > 0; } }
+      ];
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        confirmation.classList.add('hidden');
+        let valid = true;
+
+        fields.forEach(function (f) {
+          const ok = f.check(f.input.value);
+          f.err.classList.toggle('hidden', ok);
+          f.input.setAttribute('aria-invalid', String(!ok));
+          if (!ok) valid = false;
+        });
+
+        if (valid) {
+          confirmation.classList.remove('hidden');
+          form.reset();
+        }
+      });
+
+      // 7. Subtle Scroll-Reveal Entrance Animation
+      const revealEls = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function (el) { obs.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+
+
+</body></html>
